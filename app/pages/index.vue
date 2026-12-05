@@ -15,8 +15,8 @@
                 </v-btn>
               </v-col>
               <v-col cols="12" sm="4">
-                <v-img :src="laptopImage" class="
-                imag"></v-img>
+                <v-img src="/img/laptop.jpg"
+                  alt="Computador portátil" cover class="img" height="300"></v-img>
               </v-col>
             </v-row>
             <hr class="mt-2">
@@ -56,8 +56,9 @@
                     <v-row cols="12" sm="3" v-for="(popular, i) in populars" :key="i">
                       <v-hover v-slot="{isHovering, props}">
                         <v-card class="mx-auto" color="grey-lighten-4" max-width="600" v-bind="props">
-                          <v-img :aspect-ratio="16 /9" cover :src="laptopImage">
-                            <v-expand-transition>
+                          <v-img  :src="popular.image"
+                          :aspect-ratio="16 / 9"
+                          cover>                      <v-expand-transition>
                               <div v-if="isHovering" class="d-flex transition-fast-in-fast-out bg-red-lighten v-card--reveal" style="height: 100%;"></div>
                             </v-expand-transition>
                           </v-img>
@@ -76,14 +77,31 @@
   <Footer/>
 </template>
 
-<script setup>
-import Menu from '../../components/menu/Menu.vue'
+<<script setup>
+import { ref } from 'vue'
+
 import MenuUser from '../../components/menu/MenuUser.vue'
 import Footer from '../../components/footer.vue'
-import {ref} from 'vue'
-import laptopImage from '../../img/laptop.jpg'
 
-const tab=ref('')
+const tab = ref('telemoveis')
+
+const populars = ref([
+  {
+    id: 1,
+    name: 'Laptop',
+    image: '/img/laptop.jpg'
+  },
+  {
+    id: 2,
+    name: 'Computador',
+    image: '/img/laptop.jpg'
+  },
+  {
+    id: 3,
+    name: 'Smartphone',
+    image: '/img/laptop.jpg'
+  }
+])
 </script>
 <style scoped>
 .title1{
@@ -161,5 +179,10 @@ const tab=ref('')
 .ligne2{
   margin-top: 10px;
   padding: 0 250px 0 250px;
+}
+.imag{
+  width: 100%;
+  height: 300px;
+  margin-top: 30px;
 }
 </style>

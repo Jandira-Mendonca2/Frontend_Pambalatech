@@ -1,6 +1,6 @@
 <template>
   <v-app-bar height="80" color="#2c3e50" scroll-behavior="elevate" id="inpire" class="rounded-b-xl">
-    <v-img class="expl-image"  src="../../img/pambalaPreto.jpeg" ></v-img>
+    <v-img class="expl-image"  src="../../public/img/pambalaPreto.jpeg" ></v-img>
     <v-spacer></v-spacer>
     <v-menu transition="slide-x-transition">
       <template v-slot:activator="{props}">
