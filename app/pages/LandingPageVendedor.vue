@@ -1,7 +1,7 @@
 
 <template>
   <v-app>
-    <MenuUser/>
+    <MenuVendedor/>
     <v-main>
       <v-container fluid>
         <v-row>
@@ -67,7 +67,7 @@
 <script setup>
 import { ref } from 'vue';
 
-import MenuUser from '../../components/menu/MenuUser.vue';
+import MenuVendedor from '../../components/menu/MenuVendedor.vue';
 import Footer from '../../components/footer.vue';
 import {cardList} from '../../utils/cardTitle.ts';
 import Avaliacoes from '../../components/card/avaliacoes.vue';

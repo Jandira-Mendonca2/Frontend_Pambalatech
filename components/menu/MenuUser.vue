@@ -62,18 +62,21 @@
               prepend-icon="mdi-account"
               title="Meu perfil"
               value="perfil"
+              color="#c07d33"
             />
 
             <v-list-item
               prepend-icon="mdi-cog"
               title="Definições"
               value="definicoes"
+              color="#c07d33"
             />
 
             <v-list-item
               prepend-icon="mdi-shopping"
               title="Meus pedidos"
               value="pedidos"
+              color="#c07d33"
             />
 
             <v-divider />
@@ -82,6 +85,7 @@
               prepend-icon="mdi-logout"
               title="Terminar sessão"
               value="logout"
+              color="#c07d33"
             />
           </v-list>
         </v-menu>
@@ -110,6 +114,10 @@
   overflow: hidden;
   margin-left: 15px;
 }
-/* .rounded-pill{
-} */
+.profile-avatar {
+  border: 2px solid #c07d33;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
 </style>
