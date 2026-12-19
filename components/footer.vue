@@ -54,7 +54,7 @@
           </v-col>
 
           <!-- Newsletter -->
-          <v-col cols="12" sm="6" md="4">
+          <v-col cols="12" sm="6" md="3">
             <h3 class="footer-title">Newsletter</h3>
 
             <p class="footer-description my-4">
