@@ -43,10 +43,7 @@
   </v-app-bar>
 </template>
 
-<script>
-  export default{
-
-  }
+<script setup>
 </script>
 <style scope>
 .expl{
