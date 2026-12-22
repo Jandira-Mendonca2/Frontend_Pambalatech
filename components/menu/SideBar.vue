@@ -1,21 +1,9 @@
 <template>
   <nav>
     <v-app-bar color="#2c3e50" dark app class="line" height="70">
-      <v-chip class="ma-2" color="grey darken-1" pill>Dashboard 
-        <v-icon right small color="#f3f4f6"> mdi-chevron-down-circle-outline</v-icon>
+      <v-chip class="ma-2" color="grey darken-1" pill>
+        {{role== 'admin' ? 'Administrador' : 'Vendedor'  }}
       </v-chip>
-      <!-- <v-chip class="ma" color="grey darken-1" pill>Produtos
-        <v-icon right small color="#f3f4f6"> mdi-chevron-down-circle-outline</v-icon>
-      </v-chip>
-      <v-chip class="ma" color="grey darken-1" pill>Clientes
-        <v-icon right small color="#f3f4f6"> mdi-chevron-down-circle-outline</v-icon>
-      </v-chip>
-      <v-chip class="ma" color="grey darken-1" pill>Pedidos
-        <v-icon right small color="#f3f4f6"> mdi-chevron-down-circle-outline</v-icon>
-      </v-chip>
-      <v-chip class="ma" color="grey darken-1" pill>Vendas
-        <v-icon right small color="#f3f4f6"> mdi-chevron-down-circle-outline</v-icon>
-      </v-chip> -->
       <v-spacer></v-spacer>
       <v-text-field v-model="search" density="compact" rounded label="Pesquisar" variant="solo-filled" flat hide-details single-line prepend-inner-icon="mdi mdi-magnify" class=" mr-2" sm="2"/>
       <v-btn icon color="black" elevation="5" class="mr-2 rounded-circle" size="36">
@@ -28,28 +16,56 @@
         <v-icon color="white" size="24">mdi mdi-account-check-outline</v-icon>
       </v-btn>
     </v-app-bar>
-    <v-navigation-drawer v-model="drawer" dark app :rail="mini" :width="200" :rail-width="128" color="#2c3e50" permanent>
+    <v-navigation-drawer v-model="drawer" dark app :rail="mini" :width="200" :rail-width="60" color="#2c3e50" permanent>
       <v-list v-model:selected="selectedItem" select-strategy="single-leaf" class=" d-flex flex-column ga-3">
-        <v-list-item v-for="item in items" :key="item.text"  :value="item.text" :title="item.text" :prepend-icon="item.icon" elevation="3" style="background-color: #059669;" >
+        <v-list-item v-for="item in menuItems" :key="item.text"  :value="item.text" :title="mini ? undefined : item.text" :prepend-icon="item.icon" elevation="3" style="background-color: transparent; color: #c07d33;" >
         </v-list-item>
       </v-list>
+      <template #append>
+        <v-list-item :prepend-icon="mini? 'mdi-chevron-right' : 'mdi-chevron-left'" :tile="mini ? undefined :'Recolher menu'" @click="mini = !mini"/>
+      </template>
     </v-navigation-drawer>
 
   </nav>
 </template>
 <script>
   export default{
+    props:{
+      role:{
+        type: String,
+        default: 'seller',
+        validator: value => ['admin', 'seller'].includes(value)
+      }
+    },
+
     data:()=>({
       drawer: null,
-      selectedItem: 0,
-      items: [
+      mini: false,
+      search: '',
+      selectedItem: ['Dashhboard'],
+      sellerItems: [
         {text: 'Dashboard', icon: "mdi-view-dashboard"},
         {text: 'Produtos', icon: "mdi-package-variant"},
         {text: 'Clientes', icon: "mdi-account-group"},
         {text: 'Pedidos', icon: "mdi-cart-outline"},
         {text: 'Vendas', icon: "mdi-cash-multiple"},
         {text: 'Definiçôes', icon: "mdi-cog-outline"},
+      ],
+      adminItems:[
+        {text: 'Dashboard', icon: 'mdi-view-dashboard'},
+        {text: 'Admins', icon: 'mdi-account-cog-outline'},
+        {text: 'Publicações', icon: 'mdi-post-outline'},
+        {text: 'Produtos', icon: 'mdi-package-variant'},
+        {text: 'Transações', icon: 'mdi-briefcase-arrow-left-right '},
+        {text: 'Usuários', icon: 'mdi-account-group'},
+        {text: 'Definições', icon: 'mdi-co-outline'},
+
       ]
-    })
+    }),
+    computed:{
+      menuItems(){
+        return this.role === 'admin' ? this.adminItems : this.sellerItems
+      }
+    }
   }
 </script>

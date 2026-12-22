@@ -1,6 +1,6 @@
 <template>
   <v-app>
-    <Sidebar/>
+    <Sidebar role="vendedor"/>
     <v-main>
      <NuxtPage/>
     </v-main>
