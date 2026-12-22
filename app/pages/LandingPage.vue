@@ -1,6 +1,6 @@
 
 <template>
-  <v-app>
+  <v-app class="landingPage">
     <MenuUser/>
     <v-main>
       <v-container fluid>

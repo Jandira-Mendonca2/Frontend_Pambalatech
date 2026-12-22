@@ -44,13 +44,13 @@
     <v-menu transition="slide-x-transition">
       <template v-slot:activator="{props}">
         <v-btn class="text-none expl mr-8 btn1 " size='x-large' variant="flat" 
-        v-bind="props">Entrar <v-icon-btn icon="mdi mdi-login"></v-icon-btn></v-btn>
+        v-bind="props" to="/login" >Entrar <v-icon-btn icon="mdi mdi-login"></v-icon-btn></v-btn>
       </template>
     </v-menu>
   </v-app-bar>
 </template>
 
-<script setup>
+<script>
 </script>
 <style scope>
 .expl{

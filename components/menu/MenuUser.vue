@@ -85,7 +85,7 @@
               prepend-icon="mdi-logout"
               title="Terminar sessão"
               value="logout"
-              color="#c07d33"
+              color="#c07d33" to="/"
             />
           </v-list>
         </v-menu>
