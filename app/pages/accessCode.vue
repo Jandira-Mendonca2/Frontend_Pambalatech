@@ -5,7 +5,7 @@
       <v-card-title class="text-center text-[#f3f4f6]">
         Código de verificação
       </v-card-title>
-      <v-card-subtitle class="text-[#f3faf5]">Insira o código de verificação</v-card-subtitle>
+      <v-card-subtitle class="text-[#f3faf5]">Insira o código de verificação para acessar a sua conta</v-card-subtitle>
       <div class="d-flex gap-2 mt-4">
         <v-text-field v-for="n in 8" :key="n" maxlength="1" type="text" variant="plain" color="black" class="code-number"/>
       </div>
