@@ -18,7 +18,7 @@
     </v-app-bar>
     <v-navigation-drawer v-model="drawer" dark app :rail="mini" :width="200" :rail-width="60" color="#2c3e50" permanent>
       <v-list v-model:selected="selectedItem" select-strategy="single-leaf" class=" d-flex flex-column ga-3">
-        <v-list-item v-for="item in menuItems" :key="item.text"  :value="item.text" :title="mini ? undefined : item.text" :prepend-icon="item.icon" elevation="3" style="background-color: transparent; color: #c07d33;" >
+        <v-list-item v-for="item in menuItems" :key="item.text"  :value="item.text" :title="mini ? undefined : item.text" :prepend-icon="item.icon" elevation="3" :to="item.to" :active="route.path === item.to" style="background-color: transparent; color: #c07d33;"  >
         </v-list-item>
       </v-list>
       <template #append>
@@ -44,8 +44,8 @@
       search: '',
       selectedItem: ['Dashhboard'],
       sellerItems: [
-        {text: 'Dashboard', icon: "mdi-view-dashboard"},
-        {text: 'Produtos', icon: "mdi-package-variant"},
+        {text: 'Dashboard', icon: "mdi-view-dashboard", to: "/dashboards/vendedor/VendedorDashboard"},
+        {text: 'Produtos', icon: "mdi-package-variant", to:'/dashboards/vendedor/Product'},
         {text: 'Clientes', icon: "mdi-account-group"},
         {text: 'Pedidos', icon: "mdi-cart-outline"},
         {text: 'Vendas', icon: "mdi-cash-multiple"},
@@ -58,13 +58,16 @@
         {text: 'Produtos', icon: 'mdi-package-variant'},
         {text: 'Transações', icon: 'mdi-briefcase-arrow-left-right '},
         {text: 'Usuários', icon: 'mdi-account-group'},
-        {text: 'Definições', icon: 'mdi-co-outline'},
+        {text: 'Definições', icon: 'mdi-cog-outline'},
 
       ]
     }),
     computed:{
       menuItems(){
         return this.role === 'admin' ? this.adminItems : this.sellerItems
+      },
+      route(){
+        return this.$route
       }
     }
   }
