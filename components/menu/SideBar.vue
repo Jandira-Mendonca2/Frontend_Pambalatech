@@ -49,7 +49,7 @@
         {text: 'Clientes', icon: "mdi-account-group", to:'/dashboards/vendedor/Customer'},
         {text: 'Pedidos', icon: "mdi-cart-outline", to:'/dashboards/vendedor/Order'},
         {text: 'Vendas', icon: "mdi-cash-multiple", to:'/dashboards/vendedor/Sells'},
-        {text: 'Definiçôes', icon: "mdi-cog-outline"},
+        {text: 'Definiçôes', icon: "mdi-cog-outline", to:'/dashboards/vendedor/Settings'},
       ],
       adminItems:[
         {text: 'Dashboard', icon: 'mdi-view-dashboard'},
