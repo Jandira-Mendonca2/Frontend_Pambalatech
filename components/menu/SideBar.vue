@@ -46,9 +46,9 @@
       sellerItems: [
         {text: 'Dashboard', icon: "mdi-view-dashboard", to: "/dashboards/vendedor/VendedorDashboard"},
         {text: 'Produtos', icon: "mdi-package-variant", to:'/dashboards/vendedor/Product'},
-        {text: 'Clientes', icon: "mdi-account-group"},
-        {text: 'Pedidos', icon: "mdi-cart-outline"},
-        {text: 'Vendas', icon: "mdi-cash-multiple"},
+        {text: 'Clientes', icon: "mdi-account-group", to:'/dashboards/vendedor/Customer'},
+        {text: 'Pedidos', icon: "mdi-cart-outline", to:'/dashboards/vendedor/Order'},
+        {text: 'Vendas', icon: "mdi-cash-multiple", to:'/dashboards/vendedor/Sells'},
         {text: 'Definiçôes', icon: "mdi-cog-outline"},
       ],
       adminItems:[

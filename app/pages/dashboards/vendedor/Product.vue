@@ -336,7 +336,7 @@ const emptyForm = () => ({
   id: null,
   name: '',
   category: '',
-  condition: '',
+  tag: '',
   price: 0,
   stock: 0,
   description: '',
@@ -351,9 +351,9 @@ const categories = [
   'Todas',
   'Computadores',
   'Telemóveis',
-  'Acessórios',
-  'Componentes',
-  'Periféricos'
+  'Smartwatches',
+  'Smart Home',
+  'Video jogos'
 ]
 
 const statuses = [
@@ -364,9 +364,10 @@ const statuses = [
 
 const conditions = [
   'Novo',
-  'Usado - Excelente',
+  'Semi-novo',
   'Usado - Bom',
-  'Usado - Razoável'
+  'Usado - Razoável',
+  'Usado - Danificado'
 ]
 
 const imagePreview = ref(null)
@@ -433,10 +434,12 @@ const products = ref([
 const headers = [
   { title: 'Produto', key: 'name' },
   { title: 'Categoria', key: 'category' },
-  { title: 'Condição', key: 'condition' },
+  { title: 'Tag', key: 'tag' },
   { title: 'Preço', key: 'price' },
-  { title: 'Stock', key: 'stock' },
+  { title: 'Quantidade', key: 'quantity' },
   { title: 'Estado', key: 'status' },
+  { title: 'Forma de pagamento', key: 'payment' },
+  { title: 'Opção', key: 'option' },
   { title: 'Acções', key: 'actions', sortable: false }
 ]
 
