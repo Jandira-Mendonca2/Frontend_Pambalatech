@@ -37,6 +37,11 @@
     </v-menu>
     <v-menu transition="slide-x-transition">
       <template v-slot:activator="{props}">
+        <v-btn class="text-none expl mr-8 rounded-pill" size='x-large' variant="flat" v-bind="props">Leilões</v-btn>
+      </template>
+    </v-menu>
+    <v-menu transition="slide-x-transition">
+      <template v-slot:activator="{props}">
         <v-btn class="text-none expl mr-8 rounded-pill " size='x-large' variant="flat" v-bind="props">Sobre</v-btn>
       </template>
     </v-menu>
