@@ -7,9 +7,16 @@
             <v-window-item :value="1">
               <v-row>
                 <v-col cols="12" sm="6" class="bg-[#2c3e50] rounded-be-circle">
-                  <div style="padding: 180px 0; align-items: center; display: flex; justify-content: center;">
-                    <v-card class="bg-[#f3f4f6]" style="height: 250px; width: 300px;">
-                      <v-img src="../../public/img/logo_pambalatech_fundo_preto.png"></v-img>
+                  <div class="logo-container">
+                    <v-card class="logo-card" elevation="0">
+                      <v-img
+                        src="/img/pambalaPreto.jpeg" 
+                        alt="Logo PambalaTech"
+                        width="100%"
+                        height="100%"
+                        cover
+                        class="logo-image"
+                      />
                     </v-card>
                   </div>
                   <h6  class="text-sm text-start ml-3" style="color: #c07d33;">@2026 Pambalatech</h6>
@@ -112,9 +119,14 @@
                   </v-card-text>
                 </v-col>
                 <v-col cols="12" sm="6" class="bg-[#2c3e50] rounded-bs-circle">
-                  <div style="padding: 180px 0; align-items: center; display: flex; justify-content: center;">
-                    <v-card class="bg-[#f3f4f6]" style="height: 250px; width: 250px;">
-                      <v-img src="../../public/img/logo_pambalatech_fundo_preto.png"></v-img>
+                  <div class="logo-container">
+                    <v-card class="logo-card" elevation="0">
+                      <v-img
+                        src="/img/pambalaPreto.jpeg"
+                        alt="Logo PambalaTech"
+                        cover
+                        class="logo-image"
+                      />
                     </v-card>
                   </div>
                   <h6  class="text-sm text-end mr-3" style="color: #c07d33;">@2026 Pambalatech</h6>
@@ -183,5 +195,51 @@ const profileImage = ref(null)
 
 .sel :deep(.v-label) {
   color: black;
+}
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+  padding: 180px 0;
+}
+
+.logo-card {
+  width: 300px;
+  height: 250px;
+  background-color: #f3f4f6;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 15px;
+  transform: rotateY(-15deg) rotateX(5deg);
+  box-shadow: 15px 15px 25px rgba(0, 0, 0, 0.35);
+}
+
+.logo-image {
+  width: 100%;
+  height: 100%;
+}
+
+.logo-card:hover {
+  transform: rotateY(0deg) rotateX(0deg) translateZ(35px) scale(1.05);
+
+  box-shadow:
+    20px 25px 35px rgba(0, 0, 0, 0.4),
+    0 0 15px rgba(192, 125, 51, 0.3);
+}
+
+
+.logo-card {
+  animation: floating 4s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0%, 100% {
+    transform: rotateY(-15deg) rotateX(5deg) translateY(0);
+  }
+
+  50% {
+    transform: rotateY(-10deg) rotateX(8deg) translateY(-12px);
+  }
 }
 </style>
