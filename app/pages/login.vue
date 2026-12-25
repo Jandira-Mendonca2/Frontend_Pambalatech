@@ -211,35 +211,15 @@ const profileImage = ref(null)
   border-radius: 20px;
   overflow: hidden;
   padding: 15px;
-  transform: rotateY(-15deg) rotateX(5deg);
-  box-shadow: 15px 15px 25px rgba(0, 0, 0, 0.35);
 }
 
 .logo-image {
   width: 100%;
   height: 100%;
-}
-
-.logo-card:hover {
-  transform: rotateY(0deg) rotateX(0deg) translateZ(35px) scale(1.05);
-
-  box-shadow:
-    20px 25px 35px rgba(0, 0, 0, 0.4),
-    0 0 15px rgba(192, 125, 51, 0.3);
+  
 }
 
 
-.logo-card {
-  animation: floating 4s ease-in-out infinite;
-}
 
-@keyframes floating {
-  0%, 100% {
-    transform: rotateY(-15deg) rotateX(5deg) translateY(0);
-  }
 
-  50% {
-    transform: rotateY(-10deg) rotateX(8deg) translateY(-12px);
-  }
-}
 </style>
