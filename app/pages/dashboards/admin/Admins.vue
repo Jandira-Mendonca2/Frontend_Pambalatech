@@ -1,6 +1,6 @@
 <template>
   <AdminLayout>
-    <div class="d-flex justify-space-between align-center mb-6">
+    <div class="page-header">
       <div>
         <h2 class="page-title">Administradores</h2>
         <p class="page-subtitle">Gerir os administradores da plataforma.</p>

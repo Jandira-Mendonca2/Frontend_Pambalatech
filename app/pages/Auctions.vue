@@ -1,5 +1,8 @@
 <template>
-  <v-container fluid class="pa-6">
+  <v-app>
+    <AppMenu />
+    <v-main>
+      <v-container fluid class="pa-4 pa-sm-6">
     <div class="d-flex justify-space-between align-center flex-wrap ga-3">
       <div>
         <h1 class="page-title">Leilões</h1>
@@ -8,7 +11,7 @@
         </p>
       </div>
 
-      <v-btn color="#c07d33" prepend-icon="mdi-gavel">
+      <v-btn color="#c07d33" prepend-icon="mdi-gavel" class="auction-cta">
         Participar num leilão
       </v-btn>
     </div>
@@ -59,10 +62,16 @@
     <v-alert type="info" variant="tonal" class="mt-5">
       Os leilões serão apresentados quando estiverem disponíveis.
     </v-alert>
-  </v-container>
+      </v-container>
+    </v-main>
+    <Footer />
+  </v-app>
 </template>
 
 <script setup>
+import AppMenu from '../../components/menu/AppMenu.vue'
+import Footer from '../../components/footer.vue'
+
 const auctions = [
   {
     name: 'Portátil HP EliteBook',
@@ -77,10 +86,16 @@ const auctions = [
 <style scoped>
 .page-title {
   color: #2c3e50;
-  font-size: 28px;
+  font-size: clamp(24px, 5vw, 28px);
   font-weight: 700;
 }
 .page-description {
   color: #777;
+}
+
+@media (max-width: 600px) {
+  .auction-cta {
+    width: 100%;
+  }
 }
 </style>

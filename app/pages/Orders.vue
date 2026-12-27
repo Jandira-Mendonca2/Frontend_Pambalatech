@@ -1,12 +1,15 @@
 <template>
-  <v-container fluid class="pa-6">
+  <v-app>
+    <AppMenu />
+    <v-main>
+      <v-container fluid class="pa-4 pa-sm-6">
     <h1 class="page-title">Meus pedidos</h1>
     <p class="text-grey mb-6">
       Consulta e acompanha as tuas compras.
     </p>
 
     <v-card rounded="lg" elevation="2">
-      <v-tabs v-model="tab" color="#c07d33">
+      <v-tabs v-model="tab" color="#c07d33" show-arrows>
         <v-tab value="todos">Todos</v-tab>
         <v-tab value="pendentes">Pendentes</v-tab>
         <v-tab value="concluidos">Concluídos</v-tab>
@@ -21,7 +24,7 @@
           :key="item.value"
           :value="item.value"
         >
-          <v-card-text class="text-center pa-10">
+          <v-card-text class="text-center pa-6 pa-sm-10">
             <v-icon size="55" color="#c07d33">
               mdi-shopping-outline
             </v-icon>
@@ -32,18 +35,23 @@
               Os teus pedidos aparecerão aqui.
             </p>
 
-            <v-btn color="#c07d33" class="mt-4" to="/catalogo">
+            <v-btn color="#c07d33" class="mt-4" to="/Catalogue">
               Explorar catálogo
             </v-btn>
           </v-card-text>
         </v-window-item>
       </v-window>
     </v-card>
-  </v-container>
+      </v-container>
+    </v-main>
+    <Footer />
+  </v-app>
 </template>
 
 <script setup>
 import { ref } from 'vue'
+import AppMenu from '../../components/menu/AppMenu.vue'
+import Footer from '../../components/footer.vue'
 
 const tab = ref('todos')
 
@@ -58,6 +66,6 @@ const tabs = [
 <style scoped>
 .page-title {
   color: #2c3e50;
-  font-size: 28px;
+  font-size: clamp(24px, 5vw, 28px);
 }
 </style>

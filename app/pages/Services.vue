@@ -1,5 +1,8 @@
 <template>
-  <v-container class="py-10">
+  <v-app>
+    <AppMenu />
+    <v-main>
+      <v-container class="py-8 py-sm-10 px-4 px-sm-6">
     <div class="text-center mb-10">
       <h1 class="page-title">Os nossos serviços</h1>
       <p class="page-description">
@@ -30,10 +33,16 @@
         </v-card>
       </v-col>
     </v-row>
-  </v-container>
+      </v-container>
+    </v-main>
+    <Footer />
+  </v-app>
 </template>
 
 <script setup>
+import AppMenu from '../../components/menu/AppMenu.vue'
+import Footer from '../../components/footer.vue'
+
 const services = [
   {
     title: 'Reparação',
@@ -56,7 +65,7 @@ const services = [
 <style scoped>
 .page-title {
   color: #2c3e50;
-  font-size: 30px;
+  font-size: clamp(24px, 5vw, 30px);
   font-weight: 700;
 }
 .page-description {

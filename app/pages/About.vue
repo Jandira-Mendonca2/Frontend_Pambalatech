@@ -1,5 +1,8 @@
 <template>
-  <v-container class="py-10">
+  <v-app>
+    <AppMenu />
+    <v-main>
+      <v-container class="py-8 py-sm-10 px-4 px-sm-6">
     <v-row align="center">
       <v-col cols="12" md="6">
         <h1 class="page-title">Sobre a PambalaTech</h1>
@@ -16,7 +19,7 @@
           digital simples e acessível.
         </p>
 
-        <v-btn color="#c07d33" to="/catalogo" class="mt-5">
+        <v-btn color="#c07d33" to="/Catalogue" class="mt-5">
           Explorar produtos
         </v-btn>
       </v-col>
@@ -24,9 +27,9 @@
       <v-col cols="12" md="6">
         <v-img
           src="/img/laptop.jpg"
-          height="350"
           cover
           rounded="xl"
+          class="about-image"
         />
       </v-col>
     </v-row>
@@ -50,13 +53,31 @@
         <p>Confiança, transparência e acessibilidade.</p>
       </v-col>
     </v-row>
-  </v-container>
+      </v-container>
+    </v-main>
+    <Footer />
+  </v-app>
 </template>
+
+<script setup>
+import AppMenu from '../../components/menu/AppMenu.vue'
+import Footer from '../../components/footer.vue'
+</script>
 
 <style scoped>
 .page-title {
   color: #2c3e50;
-  font-size: 32px;
+  font-size: clamp(26px, 5vw, 32px);
   font-weight: 800;
+}
+
+.about-image {
+  height: 350px;
+}
+
+@media (max-width: 600px) {
+  .about-image {
+    height: 220px;
+  }
 }
 </style>

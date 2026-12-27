@@ -1,5 +1,8 @@
 <template>
-  <v-container class="py-8">
+  <v-app>
+    <AppMenu />
+    <v-main>
+      <v-container class="py-6 py-sm-8 px-4 px-sm-6">
     <h1 class="page-title mb-6">Definições</h1>
 
     <v-row>
@@ -47,11 +50,16 @@
         </v-card>
       </v-col>
     </v-row>
-  </v-container>
+      </v-container>
+    </v-main>
+    <Footer />
+  </v-app>
 </template>
 
 <script setup>
 import { ref } from 'vue'
+import AppMenu from '../../components/menu/AppMenu.vue'
+import Footer from '../../components/footer.vue'
 
 const notifications = ref(true)
 const newsletter = ref(false)
@@ -60,6 +68,6 @@ const newsletter = ref(false)
 <style scoped>
 .page-title {
   color: #2c3e50;
-  font-size: 28px;
+  font-size: clamp(24px, 5vw, 28px);
 }
 </style>

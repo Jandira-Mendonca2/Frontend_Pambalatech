@@ -17,6 +17,7 @@
             color="#c07d33"
             prepend-icon="mdi-plus"
             rounded="lg"
+            class="action-btn"
             @click="openCreateDialog"
           >
             {{ activeTab === 'auctions' ? 'Criar leilão' : 'Nova venda' }}
@@ -56,6 +57,7 @@
             v-model="activeTab"
             color="#c07d33"
             class="custom-tabs"
+            show-arrows
           >
             <v-tab value="overview">
               <v-icon start>mdi-view-dashboard-outline</v-icon>
@@ -192,6 +194,7 @@
                     color="#c07d33"
                     prepend-icon="mdi-plus"
                     rounded="lg"
+                    class="action-btn"
                     @click="openCreateDialog"
                   >
                     Nova venda
@@ -294,6 +297,7 @@
                     color="#c07d33"
                     prepend-icon="mdi-plus"
                     rounded="lg"
+                    class="action-btn"
                     @click="openCreateDialog"
                   >
                     Criar leilão
@@ -404,7 +408,13 @@
         </v-card>
 
         <!-- MODAL DE VENDA -->
-        <v-dialog v-model="saleDialog" max-width="650" persistent>
+        <v-dialog
+          v-model="saleDialog"
+          max-width="650"
+          persistent
+          scrollable
+          :fullscreen="$vuetify.display.xs"
+        >
           <v-card rounded="xl">
             <v-card-title class="dialog-title">
               {{ editingSale ? 'Editar venda' : 'Registar venda' }}
@@ -517,7 +527,13 @@
         </v-dialog>
 
         <!-- MODAL DE LEILÃO -->
-        <v-dialog v-model="auctionDialog" max-width="650" persistent>
+        <v-dialog
+          v-model="auctionDialog"
+          max-width="650"
+          persistent
+          scrollable
+          :fullscreen="$vuetify.display.xs"
+        >
           <v-card rounded="xl">
             <v-card-title class="dialog-title">
               {{ editingAuction ? 'Editar leilão' : 'Criar leilão' }}
@@ -597,7 +613,12 @@
         </v-dialog>
 
         <!-- MODAL DE DETALHES -->
-        <v-dialog v-model="detailsDialog" max-width="550">
+        <v-dialog
+          v-model="detailsDialog"
+          max-width="550"
+          scrollable
+          :fullscreen="$vuetify.display.xs"
+        >
           <v-card rounded="xl" v-if="selectedItem">
             <v-card-title class="dialog-title">
               {{ detailsType === 'sale' ? 'Detalhes da venda' : 'Detalhes do leilão' }}
@@ -1384,11 +1405,14 @@ function generateId(prefix) {
 
 .dashboard-container {
   padding: 28px;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 /* CABEÇALHO */
 .page-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -1469,6 +1493,7 @@ function generateId(prefix) {
 
 .section-heading {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 15px;
@@ -1495,6 +1520,11 @@ function generateId(prefix) {
 /* TABELAS */
 .custom-table {
   border-radius: 10px;
+}
+
+.custom-table :deep(.v-table__wrapper) {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .custom-table :deep(th) {
@@ -1580,6 +1610,8 @@ function generateId(prefix) {
 
 .dialog-actions {
   padding: 16px 24px 20px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .total-box {
@@ -1645,18 +1677,47 @@ function generateId(prefix) {
     flex-direction: column;
   }
 
+  .action-btn {
+    width: 100%;
+  }
+
+  .custom-tabs {
+    padding: 0 4px;
+  }
+
   .details-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 480px) {
+  .dashboard-container {
+    padding: 12px;
+  }
+
+  .summary-card {
+    padding: 16px;
+  }
+
   .summary-content h2 {
     font-size: 19px;
   }
 
   .page-header h1 {
     font-size: 21px;
+  }
+
+  .section-content {
+    padding: 12px;
+  }
+
+  .dialog-title {
+    padding: 18px 16px;
+    font-size: 17px;
+  }
+
+  .dialog-actions {
+    padding: 12px 16px 16px;
   }
 }
 </style>

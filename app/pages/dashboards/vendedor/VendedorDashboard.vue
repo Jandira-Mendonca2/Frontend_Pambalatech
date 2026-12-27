@@ -4,7 +4,7 @@
   <v-app>
     <Sidebar role="vendedor" />
 
-    <v-main>
+    <v-main class="dashboard-main">
       <v-container fluid class="dashboard-container">
 
         <v-row>
@@ -14,8 +14,8 @@
             :key="card.title"
             cols="12"
             sm="6"
+            md="6"
             lg="3"
-            md="4"
           >
             <v-card
               color="#2c3e50"
@@ -88,18 +88,18 @@
                 </v-chip>
               </v-toolbar>
 
-              <v-card-text class="pa-2 pa-sm-4" >
-                <v-responsive >
+              <v-card-text class="pa-2 pa-sm-4">
+                <div class="table-wrapper">
                   <v-data-table
                     :headers="headers"
                     :items="dasserts"
                     class="dattab"
                     density="comfortable"
                     items-per-page="5"
-                    hide-default-footer 
+                    hide-default-footer
                     style="background-color: #f3f4f6; border-radius: 8px;"
                   />
-                </v-responsive>
+                </div>
               </v-card-text>
             </v-card>
           </v-col>
@@ -240,6 +240,13 @@ const activities = ref([
 </script>
 
 <style scoped>
+.dashboard-main {
+  background-color: #f3f4f6;
+  min-height: 100vh;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 .dashboard-container {
   padding: 16px;
   max-width: 100%;
@@ -249,14 +256,25 @@ const activities = ref([
   min-height: 150px;
 }
 
+.stat-card :deep(.text-h4) {
+  font-size: clamp(1.4rem, 4vw, 2rem) !important;
+  line-height: 1.2;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 /* Ecrãs pequenos */
 @media (max-width: 600px) {
   .dashboard-container {
-    padding: 8px;
+    padding: 12px;
   }
 
   .stat-card {
-    min-height: 130px;
+    min-height: 120px;
   }
 }
 
@@ -277,6 +295,10 @@ const activities = ref([
 /* Evita que a tabela force a largura do dashboard */
 :deep(.v-table) {
   max-width: 100%;
+}
+
+:deep(.v-table__wrapper) {
+  overflow-x: auto;
 }
 
 :deep(.v-data-table__td),

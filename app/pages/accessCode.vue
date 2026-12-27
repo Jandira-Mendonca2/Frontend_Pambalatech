@@ -1,12 +1,12 @@
 <template>
-  <v-container class="d-flex align-center justify-center">
-    <v-card  width="60%" min-height="350" class="pa-4 rounded-xl" style="background-color: #2c3e50; display: flex; align-items: center; justify-content: center; flex-direction: column;" elevation="6">
+  <v-container class="code-container d-flex align-center justify-center pa-4">
+    <v-card class="code-card pa-4 pa-sm-6 rounded-xl elevation-6">
       <v-icon icon="mdi-lock" size="42" color="#c07d33"></v-icon>
-      <v-card-title class="text-center text-[#f3f4f6]">
+      <v-card-title class="text-center text-[#f3f4f6] code-title">
         Código de verificação
       </v-card-title>
-      <v-card-subtitle class="text-[#f3faf5]">Insira o código de verificação para acessar a sua conta</v-card-subtitle>
-      <div class="d-flex gap-2 mt-4">
+      <v-card-subtitle class="text-[#f3faf5] text-center">Insira o código de verificação para acessar a sua conta</v-card-subtitle>
+      <div class="code-inputs d-flex justify-center ga-2 mt-4">
         <v-text-field v-for="(digit, index) in 6" :key="index" :ref="el => inputs[index] = el" maxlength="1" :model-value="
         status === 'accepted' ? 'ACEITE'[index] :
         status === 'denied' ? 'NEGADO'[index] :
@@ -19,10 +19,10 @@
         @update:model-value="value => handleInput(index, value)" />
       </div>
   
-      <div style="display: flex; gap: 8px;">
+      <div class="d-flex justify-center ga-2">
         <v-btn class="btn mt-4 rounded-pill" elevation="10" @click="validateCode">Validar</v-btn>
       </div>
-      <v-card-subtitle class="text-[#f3faf5] mt-4">Não recebeu o código?<v-btn class="btn2 rounded-pill ml-2 " height="20"  elevation="10" @click="resendCode">Reenviar código</v-btn></v-card-subtitle>
+      <v-card-subtitle class="text-[#f3faf5] mt-4 text-center resend-row">Não recebeu o código?<v-btn class="btn2 rounded-pill ml-2" size="small" elevation="10" @click="resendCode">Reenviar código</v-btn></v-card-subtitle>
       
 
     </v-card>
@@ -30,7 +30,11 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onBeforeUnmount } from 'vue'
+
+const route = useRoute()
+const router = useRouter()
+const { login, pending, homeByRole } = useAuth()
 
 // Código de exemplo: substitui pela validação da API
 const correctCode = '123456'
@@ -38,6 +42,8 @@ const correctCode = '123456'
 const code = ref(['', '', '', '', '', ''])
 const inputs = ref([])
 const status = ref(null)
+
+let redirectTimer = null
 
 const handleInput = (index, value) => {
   code.value[index] = String(value || '')
@@ -61,31 +67,98 @@ const validateCode = () => {
     return
   }
 
-  status.value = enteredCode === correctCode
-    ? 'accepted'
-    : 'denied'
+  if (enteredCode !== correctCode) {
+    status.value = 'denied'
+    return
+  }
+
+  status.value = 'accepted'
+
+  const pendingAuth = pending.value || {}
+
+  login({
+    name: pendingAuth.name,
+    email: pendingAuth.email,
+    role: pendingAuth.role
+  })
+
+  const redirect =
+    typeof route.query.redirect === 'string' ? route.query.redirect : null
+
+  redirectTimer = setTimeout(() => {
+    router.push(redirect || homeByRole.value)
+  }, 700)
 }
 
 // Reenviar código / reiniciar campos
 const resendCode = () => {
+  if (redirectTimer) {
+    clearTimeout(redirectTimer)
+    redirectTimer = null
+  }
+
   code.value = ['', '', '', '', '', '']
   status.value = null
 
   inputs.value[0]?.focus()
 }
+
+onBeforeUnmount(() => {
+  if (redirectTimer) clearTimeout(redirectTimer)
+})
 </script>
 
 <style scoped>
-.v-container {
+.code-container {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
 }
 
-.v-text-field{
-  width: 40px;
+.code-card {
+  width: 100%;
+  max-width: 520px;
+  min-height: 350px;
+  background-color: #2c3e50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.code-inputs {
+  width: 100%;
+  max-width: 340px;
+}
+
+.code-inputs .v-text-field {
+  width: 44px;
+  max-width: 44px;
   height: 50px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.code-title {
+  white-space: normal;
+  font-size: clamp(18px, 5vw, 22px);
+}
+
+.resend-row {
+  white-space: normal;
+  line-height: 1.8;
+}
+
+@media (max-width: 480px) {
+  .code-inputs {
+    gap: 4px !important;
+  }
+
+  .code-inputs .v-text-field {
+    max-width: 40px;
+  }
 }
 .code-number :deep(.v-field) {
   border: 3px solid #c07d33;

@@ -1,5 +1,8 @@
 <template>
-  <v-container fluid class="pa-6">
+  <v-app>
+    <AppMenu />
+    <v-main>
+      <v-container fluid class="pa-4 pa-sm-6">
     <h1 class="page-title">Mais vendidos</h1>
     <p class="page-description">
       Descobre os produtos mais procurados pelos nossos clientes.
@@ -22,11 +25,16 @@
         </v-card>
       </v-col>
     </v-row>
-  </v-container>
+      </v-container>
+    </v-main>
+    <Footer />
+  </v-app>
 </template>
 
 <script setup>
-import ProductCard from '~/components/ProductCard.vue'
+import AppMenu from '../../../components/menu/AppMenu.vue'
+import Footer from '../../../components/footer.vue'
+import ProductCard from '../../../components/ProductCard.vue'
 
 const products = [
   { name: 'HP EliteBook', category: 'Computadores', price: '250.000 Kz', image: '/img/laptop.jpg' },
@@ -39,7 +47,7 @@ const products = [
 <style scoped>
 .page-title {
   color: #2c3e50;
-  font-size: 28px;
+  font-size: clamp(24px, 5vw, 28px);
   font-weight: 700;
 }
 .page-description {

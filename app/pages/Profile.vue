@@ -1,9 +1,12 @@
 <template>
-  <v-container class="py-8">
+  <v-app>
+    <AppMenu />
+    <v-main>
+      <v-container class="py-6 py-sm-8 px-4 px-sm-6">
     <h1 class="page-title mb-6">Meu perfil</h1>
 
-    <v-card rounded="lg" elevation="2" class="pa-5">
-      <div class="d-flex align-center ga-4 mb-6">
+    <v-card rounded="lg" elevation="2" class="pa-4 pa-sm-5">
+      <div class="profile-header d-flex align-center ga-4 mb-6">
         <v-avatar size="90">
           <v-img src="/img/mulherDesenho.png" cover />
         </v-avatar>
@@ -41,12 +44,28 @@
         Guardar alterações
       </v-btn>
     </v-card>
-  </v-container>
+      </v-container>
+    </v-main>
+    <Footer />
+  </v-app>
 </template>
+
+<script setup>
+import AppMenu from '../../components/menu/AppMenu.vue'
+import Footer from '../../components/footer.vue'
+</script>
 
 <style scoped>
 .page-title {
   color: #2c3e50;
-  font-size: 28px;
+  font-size: clamp(24px, 5vw, 28px);
+}
+
+.profile-header {
+  flex-wrap: wrap;
+}
+
+.profile-header h2 {
+  font-size: 1.4rem;
 }
 </style>

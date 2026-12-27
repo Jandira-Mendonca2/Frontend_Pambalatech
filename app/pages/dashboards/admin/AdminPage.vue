@@ -51,9 +51,16 @@ const cards = [
 <style scoped>
 .page-title {
   color: #2c3e50;
-  font-size: 26px;
+  font-size: clamp(22px, 4vw, 26px);
+  line-height: 1.25;
 }
 .page-subtitle {
   color: #777;
+}
+
+@media (max-width: 600px) {
+  .page-title {
+    font-size: 22px;
+  }
 }
 </style>

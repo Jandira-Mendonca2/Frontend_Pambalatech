@@ -21,7 +21,7 @@
 
           <v-col cols="12" sm="5" class="text-sm-end">
             <v-btn
-              color="#059669" rounded class="text-capitalize"
+              color="#059669" rounded class="text-capitalize action-btn"
               prepend-icon="mdi-plus"
               @click="openCreateDialog"
             >
@@ -196,7 +196,8 @@
           v-model="dialog"
           max-width="650"
           persistent
-          scrollable 
+          scrollable
+          :fullscreen="$vuetify.display.xs"
         >
           <v-card rounded="lg">
             <v-card-title class="bg-grey-lighten-4 py-4" >
@@ -297,7 +298,7 @@
               </v-form>
             </v-card-text>
 
-            <v-card-actions class="pa-4">
+            <v-card-actions class="pa-4 dialog-actions">
               <v-spacer />
 
               <v-btn variant="text" @click="closeDialog">
@@ -320,6 +321,9 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
 import SideBar from '~~/components/menu/SideBar.vue'
+
+const route = useRoute()
+const router = useRouter()
 
 // Pesquisa e filtros
 const search = ref('')
@@ -522,6 +526,16 @@ const openCreateDialog = () => {
   dialog.value = true
 }
 
+watch(
+  () => route.query.novo,
+  value => {
+    if (value === '1') {
+      openCreateDialog()
+    }
+  },
+  { immediate: true }
+)
+
 // Editar produto
 const editProduct = product => {
   editingProduct.value = true
@@ -568,6 +582,10 @@ const deleteProduct = id => {
 const closeDialog = () => {
   dialog.value = false
   form.value = emptyForm()
+
+  if (route.query.novo) {
+    router.replace({ path: route.path })
+  }
 }
 </script>
 
@@ -580,6 +598,12 @@ const closeDialog = () => {
 .dashboard-container {
   padding: 24px;
   max-width: 100%;
+  overflow-x: hidden;
+}
+
+.dialog-actions {
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .stat-card {
@@ -627,11 +651,23 @@ const closeDialog = () => {
 
 @media (max-width: 600px) {
   .dashboard-container {
-    padding: 8px;
+    padding: 12px;
   }
 
   .stat-card {
     min-height: 100px;
+  }
+
+  .action-btn {
+    width: 100%;
+  }
+
+  .dialog-actions .v-btn {
+    flex: 1 1 auto;
+  }
+
+  .table-wrapper {
+    -webkit-overflow-scrolling: touch;
   }
 }
 

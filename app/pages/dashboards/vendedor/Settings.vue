@@ -17,6 +17,7 @@
             color="#c07d33"
             prepend-icon="mdi-content-save-outline"
             rounded="lg"
+            class="action-btn"
             @click="saveSettings"
           >
             Guardar alterações
@@ -457,6 +458,7 @@
                   color="#c07d33"
                   prepend-icon="mdi-content-save-outline"
                   rounded="lg"
+                  class="action-btn"
                   @click="saveSettings"
                 >
                   Guardar alterações
@@ -468,7 +470,12 @@
         </v-row>
 
         <!-- MODAL ALTERAR PALAVRA-PASSE -->
-        <v-dialog v-model="passwordDialog" max-width="500">
+        <v-dialog
+          v-model="passwordDialog"
+          max-width="500"
+          scrollable
+          :fullscreen="$vuetify.display.xs"
+        >
           <v-card rounded="xl">
             <v-card-title class="dialog-title">
               Alterar palavra-passe
@@ -758,11 +765,14 @@ function closePasswordDialog() {
 
 .dashboard-container {
   padding: 28px;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 /* CABEÇALHO */
 .page-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -834,8 +844,14 @@ function closePasswordDialog() {
 /* FOTOGRAFIA */
 .profile-photo-section {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 22px;
+}
+
+.profile-photo-section > div {
+  flex: 1 1 200px;
+  min-width: 0;
 }
 
 .profile-photo-section strong {
@@ -880,6 +896,15 @@ function closePasswordDialog() {
   padding: 12px 0;
 }
 
+.setting-row > div:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.setting-row :deep(.v-switch) {
+  flex-shrink: 0;
+}
+
 .setting-row strong {
   color: #2c3e50;
   font-size: 14px;
@@ -922,6 +947,7 @@ function closePasswordDialog() {
 /* RODAPÉ */
 .bottom-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 15px;
@@ -941,6 +967,8 @@ function closePasswordDialog() {
 
 .dialog-actions {
   padding: 15px 24px 20px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 /* RESPONSIVIDADE */
@@ -954,8 +982,33 @@ function closePasswordDialog() {
     align-items: flex-start;
   }
 
+  .action-btn {
+    width: 100%;
+  }
+
+  .settings-menu {
+    padding: 10px;
+  }
+
+  .menu-header {
+    padding: 6px 8px 10px;
+  }
+
+  .settings-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .settings-list :deep(.v-list-item) {
+    margin-bottom: 0;
+    min-height: 44px;
+    font-size: 12px;
+  }
+
   .settings-content {
     padding: 18px;
+    min-height: auto;
   }
 
   .bottom-actions {
@@ -966,15 +1019,46 @@ function closePasswordDialog() {
   .profile-photo-section {
     align-items: flex-start;
   }
+
+  .photo-input {
+    max-width: 100%;
+  }
 }
 
 @media (max-width: 480px) {
+  .dashboard-container {
+    padding: 12px;
+  }
+
+  .settings-content {
+    padding: 14px;
+  }
+
   .profile-photo-section {
     flex-direction: column;
   }
 
+  .security-card,
+  .notification-group,
+  .session-card {
+    padding: 14px;
+  }
+
+  .setting-row {
+    gap: 10px;
+  }
+
   .page-header h1 {
     font-size: 21px;
+  }
+
+  .dialog-title {
+    padding: 18px 16px;
+    font-size: 17px;
+  }
+
+  .dialog-actions {
+    padding: 12px 16px 16px;
   }
 }
 </style>

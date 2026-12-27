@@ -1,6 +1,6 @@
 <template>
   <AdminLayout>
-    <div class="d-flex justify-space-between align-center mb-6">
+    <div class="page-header">
       <div>
         <h2 class="page-title">Publicações</h2>
         <p class="page-subtitle">Gerir e moderar as publicações.</p>

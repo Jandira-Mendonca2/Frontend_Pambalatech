@@ -22,6 +22,7 @@
               color="#c07d33"
               prepend-icon="mdi-plus"
               rounded="lg"
+              class="action-btn"
               @click="openDialog"
             >
               Novo pedido
@@ -196,7 +197,13 @@
         </v-card>
 
         <!-- Formulário de pedido -->
-        <v-dialog v-model="dialog" max-width="650" persistent>
+        <v-dialog
+          v-model="dialog"
+          max-width="650"
+          persistent
+          scrollable
+          :fullscreen="$vuetify.display.xs"
+        >
           <v-card rounded="lg">
             <v-card-title class="bg-grey-lighten-4 py-4">
               {{ editingOrder ? 'Editar pedido' : 'Registar pedido' }}
@@ -315,7 +322,7 @@
 
                 </v-row>
 
-                <div class="d-flex justify-end ga-2 mt-4">
+                <div class="d-flex justify-end flex-wrap ga-2 mt-4">
                   <v-btn variant="text" @click="closeDialog">
                     Cancelar
                   </v-btn>
@@ -330,7 +337,11 @@
         </v-dialog>
 
         <!-- Detalhes do pedido -->
-        <v-dialog v-model="detailsDialog" max-width="650">
+        <v-dialog
+          v-model="detailsDialog"
+          max-width="650"
+          :fullscreen="$vuetify.display.xs"
+        >
           <v-card rounded="lg" v-if="selectedOrder">
             <v-card-title class="bg-grey-lighten-4 py-4">
               Detalhes do pedido
@@ -420,7 +431,7 @@
               </div>
             </v-card-text>
 
-            <v-card-actions class="pa-4">
+            <v-card-actions class="pa-4 dialog-actions">
               <v-spacer />
               <v-btn variant="text" @click="detailsDialog = false">
                 Fechar
@@ -438,7 +449,7 @@
               Tens a certeza de que pretendes eliminar este pedido?
             </v-card-text>
 
-            <v-card-actions class="pa-4">
+            <v-card-actions class="pa-4 dialog-actions">
               <v-spacer />
 
               <v-btn variant="text" @click="deleteDialog = false">
@@ -745,6 +756,12 @@ const closeDialog = () => {
 .dashboard-container {
   padding: 24px;
   max-width: 100%;
+  overflow-x: hidden;
+}
+
+.dialog-actions {
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .stat-card {
@@ -784,11 +801,23 @@ const closeDialog = () => {
 
 @media (max-width: 600px) {
   .dashboard-container {
-    padding: 8px;
+    padding: 12px;
   }
 
   .stat-card {
     min-height: 100px;
+  }
+
+  .action-btn {
+    width: 100%;
+  }
+
+  .dialog-actions .v-btn {
+    flex: 1 1 auto;
+  }
+
+  .table-wrapper {
+    -webkit-overflow-scrolling: touch;
   }
 }
 

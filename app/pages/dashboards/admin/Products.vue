@@ -1,6 +1,6 @@
 <template>
   <AdminLayout>
-    <div class="d-flex justify-space-between align-center mb-6">
+    <div class="page-header">
       <div>
         <h2 class="page-title">Produtos</h2>
         <p class="page-subtitle">Consultar e gerir os produtos da plataforma.</p>

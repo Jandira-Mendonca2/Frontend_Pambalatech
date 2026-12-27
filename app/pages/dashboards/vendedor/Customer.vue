@@ -167,7 +167,12 @@
         </v-card>
 
         <!-- Detalhes do cliente -->
-        <v-dialog v-model="dialog" max-width="600" scrollable>
+        <v-dialog
+          v-model="dialog"
+          max-width="600"
+          scrollable
+          :fullscreen="$vuetify.display.xs"
+        >
           <v-card rounded="lg" v-if="selectedClient">
 
             <v-card-title class="bg-grey-lighten-4 py-4">
@@ -175,7 +180,7 @@
             </v-card-title>
 
             <v-card-text class="pt-5">
-              <div class="d-flex align-center ga-4 mb-5">
+              <div class="d-flex align-center flex-wrap ga-4 mb-5">
                 <v-avatar color="#c07d33" size="65">
                   <span class="text-white text-h5 font-weight-bold">
                     {{ getInitials(selectedClient.name) }}
@@ -236,7 +241,7 @@
               </v-list>
             </v-card-text>
 
-            <v-card-actions class="pa-4">
+            <v-card-actions class="pa-4 dialog-actions">
               <v-spacer />
               <v-btn variant="text" @click="closeDialog">
                 Fechar
@@ -402,6 +407,12 @@ const closeDialog = () => {
 .dashboard-container {
   padding: 24px;
   max-width: 100%;
+  overflow-x: hidden;
+}
+
+.dialog-actions {
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .stat-card {
@@ -441,11 +452,15 @@ const closeDialog = () => {
 
 @media (max-width: 600px) {
   .dashboard-container {
-    padding: 8px;
+    padding: 12px;
   }
 
   .stat-card {
     min-height: 100px;
+  }
+
+  .table-wrapper {
+    -webkit-overflow-scrolling: touch;
   }
 }
 

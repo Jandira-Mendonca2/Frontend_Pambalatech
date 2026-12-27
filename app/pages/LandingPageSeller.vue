@@ -1,61 +1,53 @@
 
 <template>
   <v-app class="landingPageVendedor">
-    <MenuVendedor/>
+    <AppMenu />
     <v-main>
       <v-container fluid>
         <v-row>
           <v-col cols="12">
-            <v-row style="height: 400px;" class="d-flex items-center justify-around">
-              <v-col class="text-center" cols="12" sm="6">
+            <v-row class="hero-row d-flex align-center justify-around">
+              <v-col class="text-center hero-text" cols="12" sm="6">
                 <h1 class="title1">Pambalatech</h1>
-                <p class="par1">Aqui encontras as melhores opções de <br> produtos electrônicos de <br>segunda mão.</p>
-                <v-btn class="text-none mt-8 btn1 rounded-pill" size="x-large" variant="flat" >
-                  Comprar <v-icon icon="mdi mdi-arrow-right-circle" ></v-icon>
-                </v-btn>
+                <p class="par1">Aqui encontras as melhores opções de <br class="d-none d-sm-inline"> produtos electrônicos de <br class="d-none d-sm-inline">segunda mão.</p>
+                <div class="d-flex flex-column flex-sm-row justify-center align-center ga-3 mt-6 mt-sm-8">
+                  <v-btn class="text-none btn1 rounded-pill" size="x-large" variant="flat" @click="handleHeroBuy">
+                    Comprar <v-icon icon="mdi mdi-arrow-right-circle" ></v-icon>
+                  </v-btn>
+                  <v-btn class="text-none btn1 rounded-pill" size="x-large" variant="flat" to="/dashboards/vendedor/Product?novo=1">
+                    Novo produto <v-icon icon="mdi mdi-plus-circle" class="ml-1"></v-icon>
+                  </v-btn>
+                </div>
               </v-col>
-              <v-col cols="12" sm="3">
+              <v-col cols="12" sm="4" class="px-4 px-sm-2">
                 <v-img src="/img/laptop.jpg"
                   alt="Computador portátil" cover class="img" height="300" width="100%"></v-img>
               </v-col>
             </v-row>
-            <hr class="mt-2">
-            <v-col>
-              <v-col cols="12" sm="12">
-                <v-card flat class="category mb-2">
-                  <v-card-title class="subt text-center">Categorias</v-card-title>
-                  <v-btn class="rounded-pill btn2 ga-1">Mais <v-icon icon='mdi mdi-arrow-right-circle'></v-icon></v-btn>
-                </v-card>
-                <V-card flat>
-                  <v-tabs v-model="tab" color="#c07d33" align-tabs="center" class="mt-4">
-                    <v-tabs :value="1">
-                      <v-btn class="text-none rounded-pill mr-2 btn3">Telemóveis</v-btn>
-                    </v-tabs>
-                    <v-tabs :value="1">
-                      <v-btn class="text-none rounded-pill mr-2 btn3">Computadores</v-btn>
-                    </v-tabs>
-                    <v-tabs :value="1">
-                      <v-btn class="text-none rounded-pill mr-2 btn3">Smartwatches</v-btn>
-                    </v-tabs>
-                    <v-tabs :value="1">
-                      <v-btn class="text-none rounded-pill mr-2 btn3">Jogos</v-btn>
-                    </v-tabs>
-                    <v-tabs :value="1">
-                      <v-btn class="text-none rounded-pill mr-2 btn3">Smart Home</v-btn>
-                    </v-tabs>
-                  </v-tabs>
-                </V-card>
-              </v-col>
+            <hr class="mt-4 mt-sm-2">
+            <div class="categories-section">
+              <div class="d-flex flex-wrap align-center justify-center ga-3 mb-2">
+                <h2 class="subt">Categorias</h2>
+                <v-btn class="rounded-pill btn2 ga-1" size="small">Mais <v-icon icon='mdi mdi-arrow-right-circle'></v-icon></v-btn>
+              </div>
+              <v-card flat>
+                <v-tabs v-model="tab" color="#c07d33" align-tabs="center" class="mt-4 category-tabs" show-arrows>
+                  <v-btn class="text-none rounded-pill mr-2 btn3">Telemóveis</v-btn>
+                  <v-btn class="text-none rounded-pill mr-2 btn3">Computadores</v-btn>
+                  <v-btn class="text-none rounded-pill mr-2 btn3">Smartwatches</v-btn>
+                  <v-btn class="text-none rounded-pill mr-2 btn3">Jogos</v-btn>
+                  <v-btn class="text-none rounded-pill mr-2 btn3">Smart Home</v-btn>
+                </v-tabs>
+              </v-card>
+
               <Popular/>
-              <v-col cols="12" sm="12">
-                <v-card flat class="category mb-2">
-                  <v-card-title class="subt text-center">Avaliações</v-card-title>
-                  <v-btn class="rounded-pill btn2 ga-1">Mais <v-icon icon='mdi mdi-arrow-right-circle'></v-icon></v-btn>
-                </v-card>
-                <Avaliacoes/>
-                
-              </v-col>
-            </v-col>
+
+              <div class="d-flex flex-wrap align-center justify-center ga-3 mt-6 mb-2">
+                <h2 class="subt">Avaliações</h2>
+                <v-btn class="rounded-pill btn2 ga-1" size="small">Mais <v-icon icon='mdi mdi-arrow-right-circle'></v-icon></v-btn>
+              </div>
+              <Avaliacoes/>
+            </div>
           </v-col>
         </v-row>
       </v-container>
@@ -67,11 +59,27 @@
 <script setup>
 import { ref } from 'vue';
 
-import MenuVendedor from '../../components/menu/MenuVendedor.vue';
+import AppMenu from '../../components/menu/AppMenu.vue';
 import Footer from '../../components/footer.vue';
 import {cardList} from '../../utils/cardTitle.ts';
 import Avaliacoes from '../../components/card/avaliacoes.vue';
 import Popular from '../../components/card/Popular.vue'
+
+const route = useRoute();
+const router = useRouter();
+const { isAuthenticated } = useAuth();
+
+function handleHeroBuy() {
+  if (!isAuthenticated.value) {
+    router.push({
+      path: '/Login',
+      query: { redirect: route.fullPath }
+    });
+    return;
+  }
+
+  router.push('/Catalogue');
+}
 
 const tab = ref('telemoveis')
 
@@ -136,35 +144,39 @@ const populars = ref([
 ])
 </script>
 <style scoped>
+.hero-row {
+  min-height: 360px;
+  padding: 24px 0;
+}
 .title1{
-  font-size: 50px;
-  font-style: bold;
+  font-size: clamp(34px, 8vw, 50px);
+  font-weight: 700;
+  line-height: 1.1;
   color: #c07d33;
-  /* margin-left: 100px; */
-  margin-top: 70px;
+  margin-top: 16px;
 }
 .par1{
   color:#000;
-  /* margin-left: 100px; */
-  /* text-align: center; */
+  font-size: clamp(14px, 3.5vw, 16px);
+  padding: 0 8px;
 }
 .btn1{
-  /* margin-left: 160px; */
   color:#c07d33;
-  background-color:"#f3f4f6" ;
+  background-color:#f3f4f6;
   border: 1px solid black;
-  height: 40px;
+  min-height: 44px;
 }
 .img{
   width: 100%;
   height: 300px;
   z-index: 1;
+  border-radius: 12px;
 }
 .subt{
   color: #c07d33;
   font-weight: bold;
-  margin-left: 600px;
-  font-size: 24px;
+  font-size: clamp(20px, 5vw, 24px);
+  margin: 0;
 }
 .category{
   text-align: center;
@@ -172,13 +184,24 @@ const populars = ref([
   justify-content: center;
 }
 .btn2{
-  height: 30px;
-  margin-left: 500px;
+  min-height: 32px;
   color: #c07d33;
 }
 .btn3{
   background-color: #2c3e50;
   color: #fff;
+}
+.categories-section {
+  padding: 8px 0 32px;
+}
+.category-tabs :deep(.v-slide-group__content) {
+  gap: 4px;
+}
+@media (max-width: 600px) {
+  .hero-row {
+    min-height: auto;
+    padding: 16px 0 8px;
+  }
 }
 .subt2{
   color: #c07d33;
