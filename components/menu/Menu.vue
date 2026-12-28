@@ -45,13 +45,13 @@
           </v-btn>
         </template>
 
-        <v-list density="compact">
+        <v-list density="compact" style="background-color: #2c3e50; border-radius: 20px;" >
           <v-list-item
             v-for="category in productCategories"
             :key="category.title"
             :title="category.title"
             :prepend-icon="category.icon"
-            :to="{ path: '/Catalogue', query: { category: category.title } }"
+            :to="{ path: '/Catalogue', query: { category: category.title } }" style="color: #c07d33;"
           />
         </v-list>
       </v-menu>
@@ -265,11 +265,6 @@ function searchProducts() {
 </script>
 
 <style scoped>
-/* NAVBAR */
-.navbar {
-  border-bottom: 2px solid #c07d33;
-}
-
 /* LOGO */
 .brand-container {
   width: 65px;
@@ -293,6 +288,8 @@ function searchProducts() {
   font-size: 15px;
   font-weight: 600;
   border-radius: 25px;
+  background-color: #f3f4f6;
+  border: 2px solid #c07d33;
 }
 
 .nav-btn:hover {
@@ -301,21 +298,22 @@ function searchProducts() {
 
 /* PESQUISA */
 .search-field {
-  width: 210px;
-  max-width: 210px;
+  width: 350px;
+  max-width: 400px;
 }
 
 /* LOGIN */
 .login-btn {
-  background-color: #c07d33;
-  color: white;
+  background-color: #f3f4f6;
+  color: #c07d33;
   border-radius: 25px;
   font-weight: 600;
   min-width: 105px;
+  border: 2px solid #c07d33;
 }
 
 .login-btn:hover {
-  background-color: #a96725;
+  background-color: #c07c3348;
 }
 
 /* MENU MOBILE */
@@ -329,7 +327,7 @@ function searchProducts() {
 }
 
 .drawer-item {
-  color: white;
+  color: #f3f4f6;
   margin: 4px 10px;
   border-radius: 10px;
 }
@@ -339,7 +337,7 @@ function searchProducts() {
 }
 
 .drawer-subitem {
-  color: #eeeeee;
+  color: #c07d33;
   padding-left: 35px !important;
 }
 

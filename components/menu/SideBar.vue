@@ -134,7 +134,6 @@
 
 <script setup>
 import { ref, computed, watch } from 'vue'
-import { useRoute } from 'vue-router'
 import { useDisplay } from 'vuetify'
 
 const props = defineProps({

@@ -31,6 +31,7 @@
 
 <script setup>
 import { ref, onBeforeUnmount } from 'vue'
+import { safeRedirectPath } from '~/utils/redirect'
 
 const route = useRoute()
 const router = useRouter()
@@ -82,8 +83,7 @@ const validateCode = () => {
     role: pendingAuth.role
   })
 
-  const redirect =
-    typeof route.query.redirect === 'string' ? route.query.redirect : null
+  const redirect = safeRedirectPath(route.query.redirect)
 
   redirectTimer = setTimeout(() => {
     router.push(redirect || homeByRole.value)

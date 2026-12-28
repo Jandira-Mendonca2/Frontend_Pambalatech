@@ -30,21 +30,21 @@
               <v-col cols="12" class="px-0">
                 <v-card flat class="category mb-2">
                   <v-card-title class="subt text-center">Categorias</v-card-title>
-                  <v-btn class="rounded-pill btn2 ga-1">Mais <v-icon icon='mdi mdi-arrow-right-circle'></v-icon></v-btn>
+                  <!-- <v-btn class="rounded-pill btn2 ga-1">Mais <v-icon icon='mdi mdi-arrow-right-circle'></v-icon></v-btn> -->
                 </v-card>
-                <v-card flat>
+                <v-card flat class="d-flex align-center justify-center">
                   <v-tabs
                     v-model="tab"
                     color="#c07d33"
                     align-tabs="center"
                     class="mt-4 category-tabs"
-                    show-arrows
+                    show-arrows 
                   >
                     <v-tab
                       v-for="category in categories"
                       :key="category"
                       :value="category"
-                      class="text-none rounded-pill mr-2 btn3"
+                      class="text-none rounded-pill mr-2 btn3 "
                     >
                       {{ category }}
                     </v-tab>

@@ -99,13 +99,13 @@
                           <h5 class="text-center black--text font-bold mt-2 mb-3 cursor-pointer" @click="step=1">Entrar</h5>
                         
                         <div class="social-row">
-                          <v-btn depressed outlined color="grey" aria-label="Registar com Google">
+                          <v-btn depressed outlined color="white" aria-label="Registar com Google">
                             <SocialIcon name="google" :size="24" />
                           </v-btn>
-                          <v-btn depressed outlined color="grey" aria-label="Registar com Instagram">
+                          <v-btn depressed outlined color="white" aria-label="Registar com Instagram">
                             <SocialIcon name="instagram" :size="24" />
                           </v-btn>
-                          <v-btn outlined depressed color="grey" aria-label="Registar com Facebook">
+                          <v-btn outlined depressed color="white" aria-label="Registar com Facebook">
                             <SocialIcon name="facebook" :size="24" />
                           </v-btn>
                         </div>
@@ -138,6 +138,7 @@
 
 <script setup>
 import { ref } from 'vue'
+import { safeRedirectPath } from '~/utils/redirect'
 import SocialIcon from '../../components/SocialIcon.vue'
 
 const route = useRoute()
@@ -163,7 +164,7 @@ const registerMatricula = ref('')
 const registerNif = ref('')
 
 function getRedirect() {
-  return typeof route.query.redirect === 'string' ? route.query.redirect : null
+  return safeRedirectPath(route.query.redirect)
 }
 
 function goToVerification(pending) {

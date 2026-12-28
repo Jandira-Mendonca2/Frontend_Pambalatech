@@ -7,11 +7,12 @@ export function useAuth() {
 
   const pending = useState('pambala_pending_auth', () => null)
 
-  const route = useRoute()
-  const router = useRouter()
-
   const isAuthenticated = computed(() => Boolean(user.value?.role))
-  const role = computed(() => user.value?.role || 'guest')
+  const role = computed(() => {
+    if (!user.value?.role) return 'guest'
+
+    return normalizeRole(user.value.role)
+  })
   const isBuyer = computed(() => role.value === 'comprador')
   const isSeller = computed(() => role.value === 'vendedor')
   const isAdmin = computed(() => role.value === 'admin')
@@ -76,7 +77,9 @@ export function useAuth() {
   }
 
   function redirectToLogin(redirectPath) {
-    const target = redirectPath || route.fullPath
+    const route = useRoute()
+    const router = useRouter()
+    const target = redirectPath || route?.fullPath || '/'
 
     return router.push({
       path: '/Login',

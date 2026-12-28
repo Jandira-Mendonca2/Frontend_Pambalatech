@@ -159,11 +159,11 @@
                   </v-chip>
                 </template>
 
-                <template #item.stock="{ item }">
+                <template #item.quantity="{ item }">
                   <span
-                    :class="item.stock === 0 ? 'text-red' : 'text-success'"
+                    :class="item.quantity === 0 ? 'text-red' : 'text-success'"
                   >
-                    {{ item.stock }}
+                    {{ item.quantity }}
                   </span>
                 </template>
 
@@ -197,7 +197,7 @@
           max-width="650"
           persistent
           scrollable
-          :fullscreen="$vuetify.display.xs"
+          :fullscreen="xs"
         >
           <v-card rounded="lg">
             <v-card-title class="bg-grey-lighten-4 py-4" >
@@ -227,8 +227,8 @@
 
                   <v-col cols="12" sm="6">
                     <v-select
-                      v-model="form.condition"
-                      :items="conditions"
+                      v-model="form.tag"
+                      :items="tags"
                       label="Tag"
                       variant="plain"
                       :rules="[rules.required]"
@@ -248,12 +248,12 @@
 
                   <v-col cols="12" sm="6">
                     <v-text-field
-                      v-model.number="form.stock"
+                      v-model.number="form.quantity"
                       label="Quantidade em stock"
                       type="number"
                       min="0"
                       variant="plain"
-                      :rules="[rules.required, rules.stock]"
+                      :rules="[rules.required, rules.quantity]"
                     />
                   </v-col>
                   <v-col cols="12" sm="6">
@@ -321,6 +321,9 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
 import SideBar from '~~/components/menu/SideBar.vue'
+import { useDisplay } from 'vuetify'
+
+const { xs } = useDisplay()
 
 const route = useRoute()
 const router = useRouter()
@@ -342,7 +345,7 @@ const emptyForm = () => ({
   category: '',
   tag: '',
   price: 0,
-  stock: 0,
+  quantity: 0,
   description: '',
   image: null
 })
@@ -366,7 +369,7 @@ const statuses = [
   'Sem stock'
 ]
 
-const conditions = [
+const tags = [
   'Novo',
   'Semi-novo',
   'Usado - Bom',
@@ -400,36 +403,36 @@ const products = ref([
     id: 1,
     name: 'HP EliteBook 820 G4',
     category: 'Computadores',
-    condition: 'Usado - Bom',
+    tag: 'Usado - Bom',
     price: 180000,
-    stock: 5,
+    quantity: 5,
     description: 'Computador portátil em bom estado.'
   },
   {
     id: 2,
     name: 'Samsung Galaxy A54',
     category: 'Telemóveis',
-    condition: 'Usado - Excelente',
+    tag: 'Usado - Excelente',
     price: 150000,
-    stock: 3,
+    quantity: 3,
     description: 'Telemóvel em excelente estado.'
   },
   {
     id: 3,
     name: 'Rato Logitech M185',
     category: 'Periféricos',
-    condition: 'Novo',
+    tag: 'Novo',
     price: 12000,
-    stock: 0,
+    quantity: 0,
     description: 'Rato sem fios.'
   },
   {
     id: 4,
     name: 'Teclado USB',
     category: 'Acessórios',
-    condition: 'Novo',
+    tag: 'Novo',
     price: 15000,
-    stock: 8,
+    quantity: 8,
     description: 'Teclado USB padrão.'
   }
 ])
@@ -449,7 +452,7 @@ const headers = [
 
 // Estado calculado
 const getProductStatus = (product) => {
-  return product.stock > 0 ? 'Disponível' : 'Sem stock'
+  return product.quantity > 0 ? 'Disponível' : 'Sem stock'
 }
 
 const summaryCards = computed(() => [
@@ -461,19 +464,19 @@ const summaryCards = computed(() => [
   },
   {
     title: 'Disponíveis',
-    value: products.value.filter(p => p.stock > 0).length,
+    value: products.value.filter(p => p.quantity > 0).length,
     icon: 'mdi-check-circle',
     color: '#c07d33'
   },
   {
     title: 'Sem stock',
-    value: products.value.filter(p => p.stock === 0).length,
+    value: products.value.filter(p => p.quantity === 0).length,
     icon: 'mdi-package-variant-closed',
     color: '#c07d33'
   },
   {
     title: 'Unidades em stock',
-    value: products.value.reduce((total, p) => total + p.stock, 0),
+    value: products.value.reduce((total, p) => total + p.quantity, 0),
     icon: 'mdi-warehouse',
     color: '#c07d33'
   }
@@ -507,7 +510,7 @@ const filteredProducts = computed(() => {
 const rules = {
   required: value => !!value || 'Campo obrigatório.',
   positive: value => Number(value) > 0 || 'O preço deve ser superior a zero.',
-  stock: value => Number(value) >= 0 || 'O stock não pode ser negativo.'
+  quantity: value => Number(value) >= 0 || 'O stock não pode ser negativo.'
 }
 
 // Formatação

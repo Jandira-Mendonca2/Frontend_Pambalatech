@@ -4,7 +4,7 @@
     class="product-card"
     rounded="lg"
     elevation="0"
-    border
+    border 
   >
     <!-- Imagem -->
     <div class="image-container">

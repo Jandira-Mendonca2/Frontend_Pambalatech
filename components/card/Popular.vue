@@ -40,6 +40,14 @@
                           >
                             Comprar
                           </v-btn>
+                          <v-btn
+                            class="mb-4 rounded-pill text-[#c07d33]"
+                            style="border: 1px solid black;"
+                            
+                            @click="handleBuy(popular)"
+                          >
+                            Ver detalhes
+                          </v-btn>
                         </v-card>
                       </v-card>
                     </v-hover>

@@ -330,11 +330,6 @@ function searchProducts() {
 </script>
 
 <style scoped>
-/* BARRA DE NAVEGAÇÃO */
-.navbar {
-  border-bottom: 2px solid #c07d33;
-}
-
 /* LOGO */
 .brand-container {
   width: 65px;
