@@ -76,7 +76,7 @@
 
     <!-- Acções -->
     <v-card-actions class="product-actions">
-      <v-btn
+      <!-- <v-btn
         variant="outlined"
         color="#2c3e50"
         rounded="lg"
@@ -84,22 +84,23 @@
         @click="showDetails"
       >
         Detalhes
-      </v-btn>
+      </v-btn> -->
 
       <v-btn
-        color="#c07d33"
-        rounded="lg"
-        class="cart-button"
+        rounded="pill"
+        class="cart-button mb-4"
+        style="font-weight: bold; font-size: large;"
         @click="addToCart"
+      
       >
-        <v-icon start>mdi-cart-plus</v-icon>
+        <v-icon start style="color: #c07d33;">mdi-cart-plus</v-icon>
         Comprar
       </v-btn>
     </v-card-actions>
   </v-card>
 
   <!-- Modal de detalhes -->
-  <v-dialog v-model="detailsDialog" max-width="650">
+ <v-dialog v-model="detailsDialog" max-width="650">
     <v-card rounded="lg">
       <v-img
         :src="product.image"
@@ -312,15 +313,20 @@ function addToCart() {
 
 .product-actions {
   display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 8px;
   padding: 12px 16px 16px;
 }
 
-.details-button,
+/* .details-button, */
 .cart-button {
-  flex: 1;
+  /* flex: 1; */
+  width: 200px;
   font-size: 12px;
   text-transform: none;
+  background-color: #059669;
+  border: 1px solid black;
 }
 
 @media (max-width: 600px) {

@@ -126,7 +126,7 @@
     <div class="drawer-header pa-5">
       <div class="d-flex align-center">
         <v-avatar size="48" rounded="lg">
-          <v-img src="/img/logo_pambalatech_fundo_preto.png" alt="PambalaTech" />
+          <v-img src="/img/logo_pambalatech_fundo_branco.png" alt="PambalaTech" />
         </v-avatar>
 
         <div class="ml-3">
@@ -134,7 +134,7 @@
             PambalaTech
           </div>
           <div class="text-caption text-grey-lighten-1">
-            Tecnologia ao teu alcance
+            A sua melhor escolha
           </div>
         </div>
       </div>
@@ -151,7 +151,7 @@
         variant="solo"
         append-inner-icon="mdi-magnify"
         hide-details
-        rounded="lg"
+        rounded="pill"
         @keyup.enter="searchProducts"
         @click:append-inner="searchProducts"
       />
@@ -216,8 +216,7 @@
       <div class="pa-4">
         <v-btn
           block
-          color="#c07d33"
-          rounded="lg"
+          class="log"
           size="large"
           to="/Login"
           @click="drawer = false"
@@ -315,6 +314,11 @@ function searchProducts() {
 .login-btn:hover {
   background-color: #c07c3348;
 }
+.log{
+  border-radius: 50px;
+  color: #c07d33;
+  border: 2px solid #c07d33;
+}
 
 /* MENU MOBILE */
 .mobile-drawer {
@@ -337,8 +341,11 @@ function searchProducts() {
 }
 
 .drawer-subitem {
-  color: #c07d33;
+  color: #f3f4f6;
   padding-left: 35px !important;
+}
+.drawer-subitem :deep(.v-icon){
+  color: #c07d33;
 }
 
 /* RESPONSIVIDADE */
@@ -349,5 +356,4 @@ function searchProducts() {
     min-width: 55px;
   }
 }
-
 </style>

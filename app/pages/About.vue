@@ -19,7 +19,7 @@
           digital simples e acessível.
         </p>
 
-        <v-btn color="#c07d33" to="/Catalogue" class="mt-5">
+        <v-btn color="#059669" to="/Catalogue" class="mt-5 rounded-pill text-black" style="text-transform: capitalize; font-weight: bold;">
           Explorar produtos
         </v-btn>
       </v-col>

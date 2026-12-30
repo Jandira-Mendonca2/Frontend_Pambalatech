@@ -27,7 +27,7 @@
             {{ service.description }}
           </p>
 
-          <v-btn color="#c07d33" class="mt-5">
+          <v-btn color="##059669" style="background-color: #059669; text-transform: capitalize; font-weight: bold;" class="mt-5 text-black" rounded="pill">
             Saber mais
           </v-btn>
         </v-card>

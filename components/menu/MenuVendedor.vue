@@ -43,13 +43,13 @@
             <v-icon end>mdi-chevron-down</v-icon>
           </v-btn>
         </template>
-        <v-list density="compact">
+        <v-list density="compact" style="background-color: #2c3e50; border-radius: 20px;" >
           <v-list-item
             v-for="category in productCategories"
             :key="category.title"
             :title="category.title"
             :prepend-icon="category.icon"
-            :to="{ path: '/Catalogue', query: { category: category.title } }"
+            :to="{ path: '/Catalogue', query: { category: category.title } }" style="color: #c07d33;"
           />
         </v-list>
       </v-menu>
@@ -94,7 +94,7 @@
         </v-avatar>
       </template>
 
-      <v-list min-width="200">
+      <v-list min-width="200" style="background-color: #2c3e50; color: #c07d33; border-radius: 20px;">
         <v-list-item
           v-for="item in userMenu"
           :key="item.title"
@@ -287,7 +287,8 @@ function searchProducts() {
 }
 
 .search-field {
-  max-width: 220px;
+  width: 350px;
+  max-width: 400px;
 }
 
 .brand-container {
